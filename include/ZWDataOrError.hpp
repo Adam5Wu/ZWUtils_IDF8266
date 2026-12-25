@@ -3,6 +3,8 @@
 #ifndef ZWUTILS_IDF8266_DATAORERROR_H
 #define ZWUTILS_IDF8266_DATAORERROR_H
 
+#include <cassert>
+#include <string>
 #include <variant>
 #include <utility>
 

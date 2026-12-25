@@ -9,4 +9,4 @@ get_filename_component(configName "${CMAKE_BINARY_DIR}" NAME)
 set(EXTRA_COMPONENT_DIRS "../")
 
 project(ZWUtils_IDF8266_Tests)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 23)

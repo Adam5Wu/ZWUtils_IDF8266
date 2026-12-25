@@ -464,7 +464,7 @@ extern "C" void app_main(void) {
   ESP_LOGI(TAG, "ZWUtils for ESP8266 IDF testing");
 
   if (_run() != ESP_OK) goto failed;
-  ESP_LOGE(TAG, "All tests complete, %d failed.", failed_count);
+  ESP_LOGE(TAG, "All tests complete, %zu failed.", failed_count);
   return;
 
 failed:
