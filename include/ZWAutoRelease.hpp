@@ -54,7 +54,7 @@ class AutoReleaseRes {
   AutoReleaseRes(_class&& in) { *this = std::move(in); }
   AutoReleaseRes& operator=(_class&& in) {
     Reset();
-    res_ = std::move(in.Swap(T()));
+    res_ = in.Swap(T());
     rel_ = std::move(in.rel_);
     return *this;
   }
