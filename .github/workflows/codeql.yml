@@ -100,6 +100,8 @@ jobs:
       with:
         path: |
           tests/.pio/build/${{ matrix.env }}
+          tests/.pio/build/project.checksum
+          tests/sdkconfig.${{ matrix.env }}
         key: ${{ runner.os }}-piobuild-${{ matrix.env }}-${{ env.WEEKLY_TAG }}-${{ hashFiles('tests/platformio.ini', 'tests/sdkconfig.defaults') }}-${{ github.sha }}
         restore-keys: ${{ runner.os }}-piobuild-${{ matrix.env }}-${{ env.WEEKLY_TAG }}-${{ hashFiles('tests/platformio.ini', 'tests/sdkconfig.defaults') }}-
 
@@ -110,7 +112,7 @@ jobs:
     - name: PlatformIO Build
       run: |
         Remove-Item -Recurse -Force "tests/.pio/build/${{ matrix.env }}/main" -ErrorAction SilentlyContinue
-        platformio run -d tests -e ${{ matrix.env }}
+        platformio run -d tests -e ${{ matrix.env }} --disable-auto-clean
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4
